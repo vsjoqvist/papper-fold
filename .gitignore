@@ -1,0 +1,15 @@
+# Rust / cargo
+/target/
+Cargo.lock
+
+# wasm-pack output (built by CI; build locally with: wasm-pack build --target web --out-dir web/pkg)
+/web/pkg/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp

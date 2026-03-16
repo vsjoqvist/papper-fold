@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Fold &amp; Cut</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Toolbar ──────────────────────────────────────────────────────────── -->
+<header class="toolbar" id="toolbar">
+
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3 3l9 9 9-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M3 21l9-9 9 9"  stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">Paper Fold &amp; Cut</span>
+  </div>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Tools -->
+  <div class="tool-group" role="group" aria-label="Drawing tools">
+    <button class="tool-btn" id="tool-select" data-tool="select" title="Select / Move (V)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3l14 9-7 1.5-4 7z" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Select</span>
+    </button>
+    <button class="tool-btn active" id="tool-draw" data-tool="draw" title="Draw Polygon (D)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+      </svg>
+      <span>Draw</span>
+    </button>
+  </div>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- View toggles -->
+  <div class="toggle-group" role="group" aria-label="View options">
+    <button class="toggle-btn active" id="btn-grid" title="Toggle Grid (G)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+      </svg>
+      <span>Grid</span>
+    </button>
+    <button class="toggle-btn active" id="btn-snap" title="Snap to Grid">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+      </svg>
+      <span>Snap</span>
+    </button>
+  </div>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- History -->
+  <div class="icon-group" role="group" aria-label="History">
+    <button class="icon-btn" id="btn-undo" title="Undo (⌘Z)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 7v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-4"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="btn-redo" title="Redo (⌘⇧Z)" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 7v6h-6"/><path d="M20.49 15a9 9 0 1 1-.49-4"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Clear -->
+  <button class="icon-btn" id="btn-clear" title="Clear All">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>
+      <path d="M9 6V4h6v2"/>
+    </svg>
+  </button>
+
+  <div class="toolbar-spacer"></div>
+
+  <!-- Shapes panel toggle -->
+  <button class="icon-btn labeled" id="btn-shapes" title="Toggle Shapes Panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+    <span>Shapes</span>
+  </button>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Compute -->
+  <button class="compute-btn" id="btn-compute" title="Compute fold lines">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+    <span>Compute Folds</span>
+  </button>
+
+  <div class="toolbar-divider"></div>
+
+  <!-- Print -->
+  <button class="print-btn" id="btn-print" title="Print (⌘P)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 6 2 18 2 18 9"/>
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+      <rect x="6" y="14" width="12" height="8"/>
+    </svg>
+    <span>Print</span>
+  </button>
+
+</header>
+
+<!-- ── Workspace ─────────────────────────────────────────────────────────── -->
+<main class="workspace" id="workspace">
+
+  <!-- SVG editor canvas -->
+  <svg id="canvas" xmlns="http://www.w3.org/2000/svg" tabindex="0">
+    <defs>
+      <!-- Grid patterns (5 mm minor, 10 mm major) -->
+      <pattern id="grid-minor" x="0" y="0" width="5" height="5" patternUnits="userSpaceOnUse">
+        <path d="M5 0H0V5" fill="none" stroke="var(--grid-minor)" stroke-width="0.25"/>
+      </pattern>
+      <pattern id="grid-major" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect width="10" height="10" fill="url(#grid-minor)"/>
+        <path d="M10 0H0V10" fill="none" stroke="var(--grid-major)" stroke-width="0.5"/>
+      </pattern>
+      <!-- Paper drop-shadow -->
+      <filter id="paper-shadow" x="-8%" y="-8%" width="116%" height="116%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="3" flood-color="#2C1F14" flood-opacity="0.14"/>
+      </filter>
+      <!-- Clip to paper -->
+      <clipPath id="paper-clip">
+        <rect id="paper-clip-rect" x="0" y="0" width="210" height="297"/>
+      </clipPath>
+    </defs>
+
+    <!-- Viewport group — all content in mm coordinates -->
+    <g id="viewport">
+      <!-- Paper -->
+      <rect id="paper-bg" x="0" y="0" width="210" height="297"
+            fill="white" filter="url(#paper-shadow)"/>
+      <!-- Grid overlay (clipped to paper) -->
+      <g id="grid-layer" clip-path="url(#paper-clip)">
+        <rect id="paper-grid" x="0" y="0" width="210" height="297"
+              fill="url(#grid-major)"/>
+      </g>
+      <!-- Polygon shapes -->
+      <g id="polygons-layer"></g>
+      <!-- In-progress drawing -->
+      <g id="in-progress-layer"></g>
+      <!-- Computed fold lines -->
+      <g id="folds-layer"></g>
+      <!-- Snap crosshair (toggled via display attribute) -->
+      <g id="snap-indicator" display="none" pointer-events="none">
+        <line id="snap-h" x1="-4" y1="0" x2="4" y2="0"
+              stroke="var(--accent)" stroke-width="0.4"/>
+        <line id="snap-v" x1="0" y1="-4" x2="0" y2="4"
+              stroke="var(--accent)" stroke-width="0.4"/>
+        <circle r="1.5" fill="none" stroke="var(--accent)" stroke-width="0.4"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- ── Floating shapes panel ──────────────────────────────────────────── -->
+  <aside class="shapes-panel hidden" id="shapes-panel" aria-label="Shapes">
+    <header class="panel-header">
+      <span>Shapes</span>
+      <button class="panel-close" id="btn-close-shapes" title="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/>
+        </svg>
+      </button>
+    </header>
+    <ul class="shapes-list" id="shapes-list" role="list"></ul>
+    <footer class="panel-footer">
+      <span id="panel-hint">Switch to the Draw tool and click the paper to add shapes.</span>
+    </footer>
+  </aside>
+
+  <!-- ── Zoom controls ─────────────────────────────────────────────────── -->
+  <div class="zoom-controls" role="group" aria-label="Zoom">
+    <button class="zoom-btn" id="btn-zoom-in"  title="Zoom in (+)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="7" cy="7" r="5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/>
+        <line x1="7" y1="4" x2="7" y2="10"/><line x1="4" y1="7" x2="10" y2="7"/>
+      </svg>
+    </button>
+    <button class="zoom-level-btn" id="btn-zoom-fit" title="Fit to view (0)">
+      <span id="zoom-label">100%</span>
+    </button>
+    <button class="zoom-btn" id="btn-zoom-out" title="Zoom out (−)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="7" cy="7" r="5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/>
+        <line x1="4" y1="7" x2="10" y2="7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── Compute result toast ──────────────────────────────────────────── -->
+  <div class="compute-toast hidden" id="compute-toast">
+    <div class="toast-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    </div>
+    <div class="toast-body">
+      <strong id="toast-title">Fold lines computed</strong>
+      <p id="toast-msg"></p>
+    </div>
+    <button class="toast-close" id="btn-close-toast">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/>
+      </svg>
+    </button>
+  </div>
+
+</main>
+
+<!-- ── Status bar ────────────────────────────────────────────────────────── -->
+<footer class="status-bar" id="status-bar">
+  <div class="status-left">
+    <label class="status-item" aria-label="Paper size">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="3" y="1" width="10" height="14" rx="1"/>
+        <line x1="5" y1="5" x2="11" y2="5"/><line x1="5" y1="8" x2="11" y2="8"/>
+        <line x1="5" y1="11" x2="8" y2="11"/>
+      </svg>
+      <select id="paper-size" class="status-select" title="Paper size">
+        <option value="a4"     selected>A4</option>
+        <option value="a3">A3</option>
+        <option value="a5">A5</option>
+        <option value="letter">Letter</option>
+        <option value="legal">Legal</option>
+      </select>
+    </label>
+    <button class="status-btn" id="btn-orientation" title="Toggle orientation">Portrait</button>
+  </div>
+
+  <div class="status-divider"></div>
+
+  <span class="status-coords" id="status-coords" title="Cursor position">— mm</span>
+
+  <div class="status-divider"></div>
+
+  <span class="status-validity valid" id="status-validity">✓ Valid</span>
+
+  <div class="status-divider"></div>
+
+  <span class="status-shapes" id="status-shapes">0 shapes</span>
+
+  <div class="status-spacer"></div>
+
+  <span class="status-hint" id="status-hint">
+    Switch to Draw tool (D) and click the paper to start drawing
+  </span>
+</footer>
+
+<!-- ── Print frame (only visible when printing) ──────────────────────────── -->
+<div id="print-frame" aria-hidden="true"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

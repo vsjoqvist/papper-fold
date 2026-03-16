@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth:*)",
+      "Bash(rustc --version)",
+      "Bash(brew --version)",
+      "Bash(git --version)",
+      "Bash(brew install:*)",
+      "Bash(sudo chown:*)",
+      "Bash(curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf)",
+      "Bash(sh)",
+      "Bash(~/.cargo/bin/wasm-pack build:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
